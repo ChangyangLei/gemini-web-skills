@@ -20,18 +20,19 @@
 
 ```bash
 git clone https://github.com/ChangyangLei/gemini-web-skills
-cp -r gemini-web-skills/gemini-* ~/.claude/skills/      # 或你的 Agent 的 skills 目录
-pip install playwright                                  # 只用来连本机 Chrome，不需要 playwright install
+cp -r gemini-web-skills/gemini-* ~/.claude/skills/            # 三个都装
+cp -r gemini-web-skills/gemini-music ~/.claude/skills/        # 或者只装需要的那个
+pip install playwright                                        # 只用来连本机 Chrome，不需要 playwright install
 ```
 
 还需要：Google Chrome；`gemini-music` 只拿到 mp4 时会用 `ffmpeg` 抽出 MP3。
 
-三个 skill 共用 `gemini-image/scripts/gemini_web.py`，另外两个 skill 都调用这个路径，所以 `gemini-image` 必须一起装。
+每个 skill 都自带一份完全相同的 `scripts/gemini_web.py`（三种模式都支持）和 `references/浏览器与排错.md`，**单独安装哪一个都能用**。三份脚本共用同一个 Chrome 配置和锁文件，所以同时装了也会互相排队，不会冲突。
 
 ## 使用
 
 ```bash
-S=~/.claude/skills/gemini-image/scripts/gemini_web.py
+S=~/.claude/skills/gemini-image/scripts/gemini_web.py      # 三个 skill 里的脚本都一样，用哪份都行
 python $S --check                                                      # 第一次运行：拉起专用 Chrome，检查登录和可用工具
 python $S --mode image --prompt "一个红苹果，扁平插画，纯绿色背景" --out out --name apple --opt 宽高比=16:9
 python $S --mode image --attach out/apple_1.jpg --prompt "把苹果改成绿色，其他不变" --out out --name apple_v2

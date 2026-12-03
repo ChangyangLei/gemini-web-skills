@@ -9,12 +9,12 @@ description: |
 
 # Gemini 网页生视频
 
-脚本和 gemini-image 共用：`~/.claude/skills/gemini-image/scripts/gemini_web.py`。浏览器、登录、排队锁和排错见 gemini-image 的 SKILL.md。
+脚本是本 skill 自带的 `scripts/gemini_web.py`（和 gemini-image、gemini-video、gemini-music 里的完全相同，单独安装也能用）。浏览器、登录、排队锁和排错见 [references/浏览器与排错.md](references/浏览器与排错.md)；第一次运行先跑 `--check`。
 
 ## 命令
 
 ```bash
-S=~/.claude/skills/gemini-image/scripts/gemini_web.py
+S=~/.claude/skills/gemini-video/scripts/gemini_web.py
 PYTHONIOENCODING=utf-8 python $S --mode video --prompt-file 镜头提示词.txt --out <目录> --name 镜头03 --retries 0
 PYTHONIOENCODING=utf-8 python $S --mode video --attach 首帧.png --prompt "让画面中的…缓缓…" --out <目录> --name 镜头03
 ```

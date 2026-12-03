@@ -8,7 +8,8 @@
   改图：把上一张图作为 --attach 新开对话（旧对话网址重开时历史常加载不出来，不依赖它）
 
 输出：最后一行是 JSON：{"ok":true,"files":[...],"chat":"对话网址","text":"回答文字摘要"}
-三个 skill（gemini-image / gemini-video / gemini-music）共用本脚本。
+gemini-image / gemini-video / gemini-music 三个 skill 各带一份完全相同的副本（单独安装也能用），改动时三份一起改。
+锁文件、Chrome 配置是三份共用的，所以从哪个 skill 调用都会互相排队。
 """
 from __future__ import annotations
 

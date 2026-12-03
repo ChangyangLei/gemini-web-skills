@@ -9,12 +9,12 @@ description: |
 
 # Gemini 网页生音乐
 
-脚本和 gemini-image 共用：`~/.claude/skills/gemini-image/scripts/gemini_web.py`。浏览器、登录、排队锁和排错见 gemini-image 的 SKILL.md。
+脚本是本 skill 自带的 `scripts/gemini_web.py`（和 gemini-image、gemini-video、gemini-music 里的完全相同，单独安装也能用）。浏览器、登录、排队锁和排错见 [references/浏览器与排错.md](references/浏览器与排错.md)；第一次运行先跑 `--check`。
 
 ## 命令
 
 ```bash
-S=~/.claude/skills/gemini-image/scripts/gemini_web.py
+S=~/.claude/skills/gemini-music/scripts/gemini_web.py
 PYTHONIOENCODING=utf-8 python $S --mode music \
   --prompt "创作一段舒缓的电子氛围纯音乐，适合作为科普视频的背景音乐" \
   --opt 时长=短版 --opt 人声=纯音乐 [--opt 流派=电影配乐] \

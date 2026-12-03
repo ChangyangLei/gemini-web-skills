@@ -10,7 +10,7 @@ description: |
 
 # Gemini 网页生图
 
-三个 Gemini 网页 skill（本 skill、gemini-video、gemini-music）共用 `scripts/gemini_web.py`。
+脚本是 `scripts/gemini_web.py`。gemini-video、gemini-music 里有一份完全相同的副本，三个 skill 单独安装都能用。
 
 ## 命令
 
@@ -30,17 +30,6 @@ PYTHONIOENCODING=utf-8 python $S --check     # 只看登录状态（Pro）和可
 - `--retries`（默认 1）：没拿到图时会新开对话重试，模型偶尔会莫名回“我只是语言模型”。
 - `--model` 默认是“自动”：脚本每次都把模式选择器切回“自动”。这个模式是整个账号共用的，别的会话可能改成 Neon，而在 Neon 下改图实测会被回“我只是一个文本 AI”。网络不稳时页面可能没有模式选择器，脚本会跳过这一步。
 
-## 浏览器、登录与并发
+## 浏览器、登录、并发与排错
 
-- 和 video-publish 共用同一个专用 Chrome（配置在 `~/.video-publish/chrome-profile`，调试端口 9333），Google 已经在这里登录。
-- 脚本输出 `NOT_LOGGED_IN` 时，请用户自己在那个 Chrome 窗口里登录，Agent 不碰账号密码。
-- **同一时间只能跑一个任务**：脚本用 `~/.gemini-web/chrome.lock` 排队，被别的会话占用时会自动等（最多 30 分钟），超时会报 `BUSY`。不要并行起多个生成任务，也不要在别的会话跑着的时候用 pwexec 去点 Gemini 页面。
-- 每次运行都新开一个标签页；成功后关掉，失败的留着给人看。
-- 上传附件后，脚本会等每张附件卡片（`uploader-file-preview`）都不再转圈才发送；大图或视频附件要处理几十秒，提前发送的话 Gemini 会当作没有附件。
-
-## 排错（页面改版时）
-
-- 选择器都写在 `gemini_web.py` 里，界面是 2026-12 的中文版：“上传和工具”菜单 →“制作图片”（视频、音乐在“更多工具”二级菜单里，用 ArrowRight 键打开）；输入框是 `rich-textarea [contenteditable]`；结果图在 `model-response generated-image`；下载按钮是“下载完整尺寸的图片”。
-- 取图原理：点下载按钮，抓它拉取的 `*usercontent*` 图片响应。经 CDP 接入时，浏览器自己的下载会卡住，按钮之后一直是灰的，所以**每个结果只能点一次**。抓不到时从页面里取 `img`（画到 canvas 再导出），尺寸会小一些。
-- 现场探查用 video-publish 的 `scripts/pwexec.py gemini.google.com < code.py`，探查前确认没有生成任务在跑。
-- 代理偶尔断连，表现为页面只加载出一半（侧边栏没有历史、没有模式选择器）。生成照样能做；完全打不开时，脚本会刷新重试 3 次。
+见 [references/浏览器与排错.md](references/浏览器与排错.md)。要点：第一次运行先跑 `--check`，没登录时请用户自己在专用 Chrome 里登录；同一时间只跑一个任务（自动排队）。
